@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { brand } from '../constants/theme';
+import { AppProviders } from '../components/app-providers';
 
 export const metadata: Metadata = {
   title: 'Jiffit Operations',
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           color: brand.text,
         }}
       >
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );
