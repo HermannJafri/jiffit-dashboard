@@ -24,6 +24,8 @@ const NAV = [
   { key: '/', icon: <UnorderedListOutlined />, label: 'Overview' },
   { key: '/bookings', icon: <CalendarOutlined />, label: 'Bookings' },
   { key: '/heroes', icon: <TeamOutlined />, label: 'Heroes' },
+  { key: '/attendance', icon: <CalendarOutlined />, label: 'Attendance' },
+  { key: '/leaves', icon: <CalendarOutlined />, label: 'Leaves' },
   { key: '/customers', icon: <UserOutlined />, label: 'Customers' },
   { key: '/catalog', icon: <ShopOutlined />, label: 'Catalog' },
   { key: '/geography', icon: <EnvironmentOutlined />, label: 'Geography' },
