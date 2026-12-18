@@ -1,0 +1,722 @@
+/* ==========================================================================
+   Home overview — KPI cards, panels, and the small visual primitives the
+   overview page is built from. Every colour is a --jf-* token from
+   styles/dashboard.css, so all of this follows the theme with no dark-mode
+   overrides of its own.
+   ========================================================================== */
+
+.jf-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jf-overview-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.jf-overview-greeting {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--jf-text);
+}
+
+.jf-overview-date {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jf-section-label {
+  margin: 4px 0 -6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jf-text-muted);
+}
+
+/* ── KPI cards ─────────────────────────────────────────────────────────── */
+.jf-kpi-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.jf-kpi-link {
+  display: block;
+  color: inherit;
+  border-radius: var(--jf-radius-lg);
+}
+
+.jf-kpi-link:focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 2px;
+}
+
+.jf-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 152px;
+  padding: 16px 18px 0;
+  overflow: hidden;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-lg);
+  box-shadow: var(--jf-shadow-card);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.jf-kpi-link:hover .jf-kpi {
+  border-color: var(--dashboard-brand-border);
+  box-shadow: var(--jf-shadow-raised);
+  transform: translateY(-1px);
+}
+
+.jf-kpi-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.jf-kpi-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  font-size: 15px;
+  color: var(--kpi-color);
+  background: color-mix(in srgb, var(--kpi-color) 13%, transparent);
+}
+
+.jf-kpi-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--jf-text-secondary);
+}
+
+.jf-kpi-chevron {
+  font-size: 11px;
+  color: var(--jf-text-muted);
+}
+
+.jf-kpi-value {
+  margin-top: 12px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The full figure under the short one. Quiet, so the big number still
+   reads first, but always on screen for checking against the old
+   dashboard rather than hidden behind a hover. */
+.jf-kpi-exact {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--jf-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-pipeline-exact {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--jf-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-kpi-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  margin-top: 6px;
+}
+
+.jf-kpi-hint {
+  font-size: 12.5px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-kpi-spark {
+  height: 44px;
+  margin: auto -18px 0;
+}
+
+.jf-kpi-spark-empty {
+  height: 14px;
+}
+
+.jf-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-delta-good {
+  color: var(--jf-success);
+  background: color-mix(in srgb, var(--jf-success) 13%, transparent);
+}
+
+.jf-delta-bad {
+  color: var(--jf-danger);
+  background: color-mix(in srgb, var(--jf-danger) 13%, transparent);
+}
+
+.jf-delta-flat {
+  color: var(--jf-text-secondary);
+  background: var(--jf-surface-muted);
+}
+
+/* ── Layout grids ──────────────────────────────────────────────────────── */
+.jf-grid-2-1 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.jf-grid-1-1 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1199px) {
+  .jf-grid-2-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 991px) {
+  .jf-grid-1-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Panels ────────────────────────────────────────────────────────────── */
+.jf-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-lg);
+  box-shadow: var(--jf-shadow-card);
+}
+
+.jf-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 0;
+}
+
+.jf-panel-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--jf-text);
+}
+
+.jf-panel-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-panel-extra {
+  flex-shrink: 0;
+}
+
+.jf-panel-body {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px 20px;
+}
+
+.jf-panel-body-flush {
+  padding: 10px 0 6px;
+}
+
+.jf-panel-state {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 200px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--jf-text-secondary);
+}
+
+/* ── Chart legend ──────────────────────────────────────────────────────── */
+.jf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12.5px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-legend-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-inline-end: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.jf-legend-value {
+  margin-inline-start: 6px;
+  font-weight: 600;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Pipeline bars ─────────────────────────────────────────────────────── */
+.jf-pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jf-pipeline-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.jf-pipeline-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--jf-text);
+}
+
+.jf-pipeline-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-pipeline-track {
+  grid-column: 1 / -1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--jf-surface-muted);
+}
+
+.jf-pipeline-fill {
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: var(--bar-color);
+  transition: width 0.4s ease;
+}
+
+.jf-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--dot-color);
+}
+
+/* ── Compact list rows ─────────────────────────────────────────────────── */
+.jf-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.jf-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--jf-border-subtle);
+  color: inherit;
+}
+
+.jf-list-row:first-child {
+  border-top: none;
+}
+
+a.jf-list-row:hover {
+  background: var(--jf-surface-muted);
+  color: inherit;
+}
+
+.jf-list-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.jf-list-title {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--jf-text);
+}
+
+.jf-list-sub {
+  overflow: hidden;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--jf-text-secondary);
+}
+
+.jf-list-amount {
+  flex-shrink: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-time-chip {
+  flex-shrink: 0;
+  width: 68px;
+  padding: 4px 0;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--jf-primary-text);
+  background: var(--jf-primary-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-list-footer {
+  padding: 10px 20px 6px;
+  border-top: 1px solid var(--jf-border-subtle);
+  font-size: 12.5px;
+}
+
+/* ── Donut ─────────────────────────────────────────────────────────────── */
+.jf-donut {
+  position: relative;
+}
+
+.jf-donut-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.jf-donut-total {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-donut-caption {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--jf-text-secondary);
+}
+
+/* ── Quick links ───────────────────────────────────────────────────────── */
+.jf-quick-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.jf-quick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  font-weight: 550;
+  color: var(--jf-text);
+  background: var(--jf-surface);
+  border: 1px solid var(--jf-border);
+  border-radius: var(--jf-radius-md);
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.jf-quick:hover {
+  color: var(--jf-text);
+  background: var(--jf-primary-soft);
+  border-color: var(--dashboard-brand-border);
+}
+
+.jf-quick-icon {
+  font-size: 16px;
+  color: var(--jf-primary-text);
+}
+
+.jf-quick-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.jf-quick-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--jf-text-secondary);
+}
+
+/* ── Panel details ─────────────────────────────────────────────────────── */
+.jf-panel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--jf-primary-text);
+}
+
+.jf-panel-link:hover {
+  color: var(--jf-primary-hover);
+}
+
+.jf-big-number {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-big-caption {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--jf-border-subtle);
+}
+
+.jf-mini-stat-label {
+  font-size: 12px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-mini-stat-value {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Home filters and the three breakdown cards ────────────────────────── */
+.jf-home-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A KPI card with its total's parts listed under it, and no sparkline. */
+.jf-kpi-breakdown {
+  min-height: 0;
+  padding-bottom: 16px;
+}
+
+.jf-kpi-caption {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--jf-border-subtle);
+}
+
+.jf-breakdown-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.jf-breakdown-row .jf-pipeline-track {
+  height: 6px;
+}
+
+/* A card whose rows open their own part: the top opens the whole. */
+.jf-kpi-top-link {
+  display: block;
+  color: inherit;
+  border-radius: var(--jf-radius-md, 8px);
+}
+
+.jf-kpi-top-link:hover .jf-kpi-value,
+.jf-kpi-top-link:hover .jf-kpi-title {
+  color: var(--kpi-color);
+}
+
+.jf-breakdown-link {
+  color: inherit;
+  margin: -4px -8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.jf-breakdown-link:hover {
+  color: inherit;
+  background: color-mix(in srgb, var(--kpi-color) 12%, transparent);
+}
+
+.jf-kpi-top-link:focus-visible,
+.jf-breakdown-link:focus-visible {
+  outline: 2px solid var(--jf-primary);
+  outline-offset: 2px;
+}
+
+.jf-breakdown-sub {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--jf-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+
+.jf-list-muted {
+  font-weight: 400;
+  color: var(--jf-text-secondary);
+}
+
+.jf-list-warn {
+  font-weight: 500;
+  color: var(--jf-warning);
+}
+
+.jf-footnote {
+  margin: 0;
+  font-size: 12px;
+  color: var(--jf-text-muted);
+}
+
+/* ── Who booked: donut with the total in the hole ───────────────────────── */
+
+.jf-donut-wrap {
+  position: relative;
+}
+
+/* Centred over the chart, and click-through so it never steals a hover from
+   the slices beneath it. */
+.jf-donut-centre {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.jf-donut-centre-value {
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.1;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-donut-centre-label {
+  font-size: 12px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-donut-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* The slice's colour as a left rule rather than a dot: it carries the same
+   meaning and survives being read at a glance on a phone. */
+.jf-donut-legend-item {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--jf-border);
+}
+
+.jf-donut-legend-label {
+  font-size: 12px;
+  color: var(--jf-text-secondary);
+}
+
+.jf-donut-legend-value {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--jf-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.jf-donut-legend-count {
+  font-size: 12px;
+  color: var(--jf-text-muted);
+  font-variant-numeric: tabular-nums;
+}

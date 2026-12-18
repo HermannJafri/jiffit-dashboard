@@ -1,0 +1,38 @@
+{
+  "name": "jiffit-dashboard-next",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:live-map": "node --test features/heroes/live-map-state.test.mjs",
+    "test:app-analytics": "node --test features/app-analytics/lib/*.test.mjs lib/utils/csv.test.mjs"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.2.2",
+    "@react-google-maps/api": "^2.20.8",
+    "@tanstack/react-query": "^5.100.9",
+    "antd": "^6.3.7",
+    "axios": "^1.16.0",
+    "dayjs": "^1.11.20",
+    "next": "16.2.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-markdown": "^10.1.0",
+    "recharts": "^3.10.1",
+    "socket.io-client": "^4.8.3",
+    "zustand": "^5.0.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.5",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
